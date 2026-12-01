@@ -47,6 +47,8 @@ def main() -> int:
             errors.append(f"invalid VERSION value: {version!r}")
 
     for path in ROOT.rglob("*"):
+        if path.resolve() == Path(__file__).resolve():
+            continue
         if not path.is_file() or ".git" in path.parts:
             continue
         try:
